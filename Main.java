@@ -8,8 +8,12 @@ public class Main {
         pedido.agregarDetalle(mouse, 2);
         pedido.mostrarResumen();
 
-        // TODO 5: Agregar un tercer producto (por ejemplo teclado o mochila) al pedido,
-        // mostrar el resumen actualizado, luego llamar a pedido.cancelarPedido() y
-        // demostrar en consola que 'laptop' y 'mouse' siguen existiendo en el catalogo.
+        Producto mochila = new Producto("P-03", "Mochila Ejecutiva", 45.00);
+        pedido.agregarDetalle(mochila, 1);
+        pedido.mostrarResumen();
+
+        pedido.cancelarPedido();
+        System.out.println("Producto intacto en catalogo tras cancelar pedido: " + laptop.getNombre() + " ($" + laptop.getPrecio() + ")");
+        System.out.println("Producto intacto en catalogo tras cancelar pedido: " + mouse.getNombre() + " ($" + mouse.getPrecio() + ")");
     }
 }

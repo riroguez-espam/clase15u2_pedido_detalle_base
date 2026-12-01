@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 public class DetallePedido {
     private Producto producto;
     private int cantidad;
@@ -8,13 +10,10 @@ public class DetallePedido {
     }
 
     public double calcularSubtotal() {
-        // TODO 1: Retornar producto.getPrecio() * cantidad.
-        // Referencia: Diapositiva 12 (Clase DetallePedido).
-        return 0.0;
+        return producto.getPrecio() * cantidad;
     }
 
     public String obtenerLinea() {
-        // TODO 1 (parte b): Retornar una linea clara con nombre del producto, cantidad y subtotal.
-        return "PENDIENTE_DETALLE";
+        return producto.getNombre() + " x" + cantidad + " = $" + String.format(Locale.US, "%.2f", calcularSubtotal());
     }
 }

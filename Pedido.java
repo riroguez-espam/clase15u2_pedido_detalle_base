@@ -14,21 +14,22 @@ public class Pedido {
     }
 
     public void agregarDetalle(Producto producto, int cantidad) {
-        // TODO 2: Aplicar COMPOSICION creando internamente new DetallePedido(producto, cantidad)
-        // y agregandolo a la lista 'detalles' (solo si cantidad > 0).
-        // Referencia: Diapositiva 13 (Composicion en Pedido).
+        if (producto != null && cantidad > 0) {
+            detalles.add(new DetallePedido(producto, cantidad));
+        }
     }
 
     public double calcularTotal() {
-        // TODO 3: Recorrer 'detalles', acumular detalle.calcularSubtotal() y retornar el total.
-        // Referencia: Diapositiva 14 (Metodo calcularTotal).
-        return 0.0;
+        double total = 0.0;
+        for (DetallePedido d : detalles) {
+            total += d.calcularSubtotal();
+        }
+        return total;
     }
 
     public void cancelarPedido() {
-        // TODO 4: Vaciar la lista 'detalles' con detalles.clear() e imprimir confirmacion
-        // mostrando que los detalles dejaron de existir junto con el pedido.
-        // Referencia: Diapositiva 14 (Ciclo de vida en composicion).
+        detalles.clear();
+        System.out.println("Pedido " + codigo + " cancelado: sus detalles fueron eliminados (items = " + detalles.size() + ").");
     }
 
     public void mostrarResumen() {
